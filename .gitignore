@@ -9,3 +9,8 @@ __pycache__/
 .env
 .DS_Store
 .vscode/
+artifacts/
+deploy/
+.venv/
+.pytest_cache/
+.ruff_cache/

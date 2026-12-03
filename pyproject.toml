@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["notebooks", "dashboard", "build_demo_artifacts.py", "test_connection.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]

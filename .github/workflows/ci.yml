@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements-dev.txt
+      - run: ruff check pipeline src tests
+      - run: pytest -q
+      - name: Pipeline smoke test (live API, 3,000 trials)
+        run: |
+          python -m pipeline.ingest --limit 3000
+          python -c "from pipeline.features import prepare; import pandas as pd; d = prepare(pd.read_parquet('data/trials_raw.parquet')); assert len(d) > 500, len(d); print(len(d), 'trials prepared')"
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t trials-api .
+      - name: Smoke test (no artifacts mounted -> live but not ready)
+        run: |
+          docker run -d -p 8000:8000 --name api trials-api
+          for i in $(seq 1 40); do curl -fs localhost:8000/ && break; sleep 2; done
+          curl -fs localhost:8000/ || { docker logs api; exit 1; }
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/ready)" = 503
