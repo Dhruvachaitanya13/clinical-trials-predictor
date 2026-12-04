@@ -17,7 +17,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parent
-SRC = ROOT / "src"
+ARTIFACTS = ROOT / "artifacts"
 OUT = ROOT / "deploy"
 OUT.mkdir(exist_ok=True)
 
@@ -53,7 +53,7 @@ index = faiss.IndexFlatIP(emb.shape[1])
 index.add(emb)
 faiss.write_index(index, str(OUT / "trials_demo.faiss"))
 sample.to_parquet(OUT / "trials_meta_demo.parquet")
-shutil.copy(SRC / "model.joblib", OUT / "model.joblib")
+shutil.copy(ARTIFACTS / "model.joblib", OUT / "model.joblib")
 
 # Report sizes
 for f in ["trials_demo.faiss", "trials_meta_demo.parquet", "model.joblib"]:

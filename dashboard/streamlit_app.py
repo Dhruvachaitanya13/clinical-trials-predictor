@@ -238,7 +238,7 @@ def fig_phase_sponsor(df):
 # --------------------------------------------------------------------------- #
 def sidebar(df: pd.DataFrame) -> pd.DataFrame:
     st.sidebar.markdown("## 🧪 Trials Explorer")
-    st.sidebar.caption("AACT / ClinicalTrials.gov")
+    st.sidebar.caption("ClinicalTrials.gov API v2")
     st.sidebar.divider()
     st.sidebar.markdown("#### Filters")
 
@@ -278,7 +278,7 @@ def main() -> None:
     st.markdown(
         "<div class='section-note'>Where do interventional trials complete — and where "
         "do they fail? Patterns across phase, sponsor, enrollment, and time, derived from "
-        "the AACT mirror of ClinicalTrials.gov.</div>",
+        "the public ClinicalTrials.gov API.</div>",
         unsafe_allow_html=True,
     )
 
@@ -353,7 +353,7 @@ def main() -> None:
             )
 
     st.divider()
-    st.caption("Built with Streamlit · Data: AACT / ClinicalTrials.gov · "
+    st.caption("Built with Streamlit · Data: ClinicalTrials.gov API v2 · "
                "Completion = trial reached its planned end (not a measure of clinical efficacy).")
 
 
