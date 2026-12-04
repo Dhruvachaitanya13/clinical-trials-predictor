@@ -43,8 +43,9 @@ def load_model(directory: Path) -> dict:
 
 
 def load_retrieval(directory: Path) -> dict:
-    import faiss  # imported first: avoids the OpenMP clash with torch on macOS
-    from sentence_transformers import SentenceTransformer
+    # torch (via sentence_transformers) before faiss; the reverse order segfaults on macOS.
+    from sentence_transformers import SentenceTransformer  # noqa: I001
+    import faiss
 
     return {
         "index": faiss.read_index(str(directory / "trials.faiss")),
